@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia - Lighting Ceremony</title>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            background-image: 
+                radial-gradient(ellipse at top, rgba(138, 43, 226, 0.15), transparent),
+                radial-gradient(ellipse at bottom, rgba(220, 20, 60, 0.15), transparent);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .main-container {
+            position: relative;
+            width: 900px;
+            height: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .event-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            background: linear-gradient(90deg, #ff0080, #8a2be2, #dc143c, #ff0080, #8a2be2);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textFlow 4s linear infinite;
+        }
+
+        @keyframes textFlow {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .lamps-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            perspective: 1500px;
+            z-index: 10;
+        }
+
+        .lamp {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-style: preserve-3d;
+            animation: lampEnter 0.6s ease-out backwards;
+            top: 50%;
+            left: 50%;
+        }
+
+        .lamp:nth-child(1) { animation-delay: 0.1s; }
+        .lamp:nth-child(2) { animation-delay: 0.15s; }
+        .lamp:nth-child(3) { animation-delay: 0.2s; }
+        .lamp:nth-child(4) { animation-delay: 0.25s; }
+        .lamp:nth-child(5) { animation-delay: 0.3s; }
+        .lamp:nth-child(6) { animation-delay: 0.35s; }
+        .lamp:nth-child(7) { animation-delay: 0.4s; }
+        .lamp:nth-child(8) { animation-delay: 0.45s; }
+        .lamp:nth-child(9) { animation-delay: 0.5s; }
+        .lamp:nth-child(10) { animation-delay: 0.55s; }
+
+        /* High-tech neon lamp design */
+        .lamp-container {
+            position: relative;
+            width: 80px;
+            height: 135px;
+        }
+
+        .lamp-platform {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 45px;
+            background: linear-gradient(180deg, #0d0d1a 0%, #1a1a2e 50%, #0d0d1a 100%);
+            border-radius: 10px;
+            border: 1px solid #2a2a4e;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.9),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        /* Tech accent rings */
+        .lamp-platform::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(138, 43, 226, 0.3) 20%, 
+                rgba(138, 43, 226, 0.5) 50%, 
+                rgba(138, 43, 226, 0.3) 80%, 
+                transparent);
+            box-shadow: 0 0 4px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Bottom accent ring */
+        .lamp-platform::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 0, 128, 0.3) 20%, 
+                rgba(255, 0, 128, 0.5) 50%, 
+                rgba(255, 0, 128, 0.3) 80%, 
+                transparent);
+            box-shadow: 0 0 4px rgba(255, 0, 128, 0.3);
+        }
+
+        .lamp.lit .lamp-platform {
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 
+                0 15px 45px rgba(138, 43, 226, 0.7),
+                0 0 30px rgba(138, 43, 226, 0.5),
+                0 0 60px rgba(255, 0, 128, 0.4),
+                inset 0 1px 4px rgba(255, 255, 255, 0.2),
+                inset 0 -1px 5px rgba(138, 43, 226, 0.4),
+                inset 0 0 20px rgba(138, 43, 226, 0.2);
+            animation: sleekPulse 2s ease-in-out infinite;
+        }
+
+        .lamp.lit .lamp-platform::before {
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(138, 43, 226, 0.6) 20%, 
+                rgba(138, 43, 226, 1) 50%, 
+                rgba(138, 43, 226, 0.6) 80%, 
+                transparent);
+            box-shadow: 0 0 8px rgba(138, 43, 226, 0.8), 0 0 12px rgba(138, 43, 226, 0.6);
+            animation: ringFlow 1.5s linear infinite;
+        }
+
+        .lamp.lit .lamp-platform::after {
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 0, 128, 0.6) 20%, 
+                rgba(255, 0, 128, 1) 50%, 
+                rgba(255, 0, 128, 0.6) 80%, 
+                transparent);
+            box-shadow: 0 0 8px rgba(255, 0, 128, 0.8), 0 0 12px rgba(255, 0, 128, 0.6);
+            animation: ringFlow 1.5s linear infinite reverse;
+        }
+
+        @keyframes sleekPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 15px 45px rgba(138, 43, 226, 0.7),
+                    0 0 30px rgba(138, 43, 226, 0.5),
+                    0 0 60px rgba(255, 0, 128, 0.4),
+                    inset 0 1px 4px rgba(255, 255, 255, 0.2),
+                    inset 0 -1px 5px rgba(138, 43, 226, 0.4),
+                    inset 0 0 20px rgba(138, 43, 226, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 15px 55px rgba(138, 43, 226, 0.9),
+                    0 0 40px rgba(138, 43, 226, 0.7),
+                    0 0 80px rgba(255, 0, 128, 0.6),
+                    inset 0 1px 6px rgba(255, 255, 255, 0.3),
+                    inset 0 -1px 8px rgba(138, 43, 226, 0.6),
+                    inset 0 0 30px rgba(138, 43, 226, 0.3);
+            }
+        }
+
+        @keyframes ringFlow {
+            0% {
+                opacity: 0.6;
+                transform: translateX(-50%) scaleX(0.9);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scaleX(1);
+            }
+            100% {
+                opacity: 0.6;
+                transform: translateX(-50%) scaleX(0.9);
+            }
+        }
+
+        .lamp-stem {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(180deg, #2a2a3e, #1a1a2e);
+            border-radius: 2px;
+            box-shadow: 
+                0 0 5px rgba(0, 0, 0, 0.5),
+                inset 1px 0 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .lamp-bulb {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1e);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            border: 3px solid #2a2a3e;
+            transition: all 0.5s ease;
+            box-shadow: 
+                inset 0 -10px 20px rgba(0, 0, 0, 0.8),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Neon glow effect when lit */
+        .lamp.lit .lamp-bulb {
+            background: linear-gradient(145deg, #1a0a1e, #0f0515);
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 20px rgba(255, 0, 128, 0.6),
+                0 0 40px rgba(138, 43, 226, 0.5),
+                0 0 60px rgba(220, 20, 60, 0.4),
+                0 0 80px rgba(138, 43, 226, 0.3),
+                inset 0 0 30px rgba(255, 0, 128, 0.2);
+            animation: neonPulse 2s ease-in-out infinite;
+        }
+
+        /* Neon ring inside the bulb */
+        .neon-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(138, 43, 226, 0);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .lamp.lit .neon-ring {
+            border-color: rgba(138, 43, 226, 0.8);
+            box-shadow: 
+                0 0 15px rgba(138, 43, 226, 1),
+                0 0 30px rgba(138, 43, 226, 0.7),
+                inset 0 0 15px rgba(138, 43, 226, 0.5);
+            animation: ringPulse 1.5s ease-in-out infinite;
+        }
+
+        /* Red/Purple flame effect */
+        .flame {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 50px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            filter: blur(1px);
+        }
+
+        .lamp.lit .flame {
+            opacity: 1;
+            animation: flameFlicker 1.8s ease-in-out infinite;
+        }
+
+        .flame::before,
+        .flame::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        /* Outer flame - red/purple gradient */
+        .flame::before {
+            width: 35px;
+            height: 50px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 0, 128, 0.8) 15%,
+                rgba(138, 43, 226, 0.7) 40%,
+                rgba(220, 20, 60, 0.5) 70%,
+                transparent 100%);
+            filter: blur(2px);
+        }
+
+        /* Inner flame - brighter core */
+        .flame::after {
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(ellipse at center,
+                rgba(255, 255, 255, 1) 0%,
+                rgba(255, 100, 200, 0.9) 30%,
+                rgba(138, 43, 226, 0.6) 70%,
+                transparent 100%);
+            filter: blur(1px);
+        }
+
+        .lamp-number {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .lamp.lit .lamp-number {
+            color: #ff0080;
+            font-weight: 700;
+            text-shadow: 
+                0 0 10px rgba(255, 0, 128, 0.8),
+                0 0 20px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Glowing particles effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .lamp.lit .particles {
+            opacity: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, rgba(255, 0, 128, 1), transparent);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+
+        .top-logo {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.4));
+        }
+
+        .top-logo:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lampEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(255, 0, 128, 0.6),
+                    0 0 40px rgba(138, 43, 226, 0.5),
+                    0 0 60px rgba(220, 20, 60, 0.4),
+                    0 0 80px rgba(138, 43, 226, 0.3),
+                    inset 0 0 30px rgba(255, 0, 128, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(255, 0, 128, 0.8),
+                    0 0 60px rgba(138, 43, 226, 0.7),
+                    0 0 90px rgba(220, 20, 60, 0.6),
+                    0 0 120px rgba(138, 43, 226, 0.5),
+                    inset 0 0 40px rgba(255, 0, 128, 0.3);
+            }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) scaleY(1) scaleX(1);
+            }
+            20% {
+                opacity: 0.9;
+                transform: translateX(-48%) scaleY(1.08) scaleX(0.95);
+            }
+            40% {
+                opacity: 1;
+                transform: translateX(-52%) scaleY(0.95) scaleX(1.05);
+            }
+            60% {
+                opacity: 0.95;
+                transform: translateX(-50%) scaleY(1.05) scaleX(0.98);
+            }
+            80% {
+                opacity: 1;
+                transform: translateX(-51%) scaleY(0.98) scaleX(1.02);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-60px) translateX(10px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 650px;
+                height: 650px;
+            }
+            .event-title {
+                font-size: 1.8rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            .top-logo {
+                width: 180px;
+                height: 180px;
+            }
+            .lamp-container {
+                width: 60px;
+                height: 100px;
+            }
+            .lamp-bulb {
+                width: 55px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="main-container">
+        <div class="header">
+            <img src="assets/logo.jpg" alt="Synergia Logo" class="top-logo">
+            <h1 class="event-title">SYNERGIA</h1>
+            <h2 class="subtitle">Human Creations with AI using Artistic Intelligence</h2>
+        </div>
+
+        <div class="lamps-container" id="lampsContainer">
+            <!-- Lamps will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: ['#8a2be2', '#ff0080', '#dc143c']
+                },
+                shape: {
+                    type: 'circle'
+                },
+                opacity: {
+                    value: 0.3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 2,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#8a2be2',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'grab'
+                    },
+                    onclick: {
+                        enable: false
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 0.5
+                        }
+                    }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Get lamp count from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const TOTAL_LAMPS = parseInt(urlParams.get('count')) || 15;
+        let currentLampIndex = 0;
+
+        // Generate lamps in a circle
+        function generateLamps() {
+            const container = document.getElementById('lampsContainer');
+            const containerWidth = container.offsetWidth;
+            const containerHeight = container.offsetHeight;
+            const radius = Math.min(containerWidth, containerHeight) * 0.42; // Distance from center
+            
+            for (let i = 0; i < TOTAL_LAMPS; i++) {
+                const lamp = document.createElement('div');
+                lamp.className = 'lamp';
+                
+                // Calculate angle for circular positioning
+                const angle = (i / TOTAL_LAMPS) * 2 * Math.PI - Math.PI / 2; // Start from top
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                
+                lamp.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                
+                lamp.innerHTML = `
+                    <div class="lamp-container">
+                        <div class="lamp-platform"></div>
+                        <div class="lamp-bulb">
+                            <div class="neon-ring"></div>
+                            <div class="flame"></div>
+                            <div class="particles">
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(lamp);
+            }
+        }
+
+        // Light up next lamp
+        function lightNextLamp() {
+            if (currentLampIndex >= TOTAL_LAMPS) {
+                return; // All lamps are already lit
+            }
+
+            const lamps = document.querySelectorAll('.lamp');
+            lamps[currentLampIndex].classList.add('lit');
+            
+            // Play sound effect
+            playLightSound();
+            
+            currentLampIndex++;
+            
+            // Play completion melody when all lamps are lit
+            if (currentLampIndex === TOTAL_LAMPS) {
+                setTimeout(playCompletionMelody, 500);
+            }
+        }
+
+        // Play completion melody
+        function playCompletionMelody() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Elaborate celebration melody: Ascending arpeggio with flourish
+                const melody = [
+                    { freq: 392.00, time: 0, duration: 0.2 },      // G4
+                    { freq: 493.88, time: 0.15, duration: 0.2 },   // B4
+                    { freq: 587.33, time: 0.3, duration: 0.2 },    // D5
+                    { freq: 783.99, time: 0.45, duration: 0.25 },  // G5
+                    { freq: 987.77, time: 0.7, duration: 0.3 },    // B5
+                    { freq: 1174.66, time: 0.95, duration: 0.35 }, // D6
+                    { freq: 1567.98, time: 1.25, duration: 0.8 }   // G6 (finale)
+                ];
+                
+                melody.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = note.freq;
+                    oscillator.type = 'sine';
+                    
+                    const startTime = audioContext.currentTime + note.time;
+                    gainNode.gain.setValueAtTime(0, startTime);
+                    gainNode.gain.linearRampToValueAtTime(0.25, startTime + 0.02);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+                    
+                    oscillator.start(startTime);
+                    oscillator.stop(startTime + note.duration);
+                });
+            } catch (e) {
+                // Silently fail if audio context is not supported
+            }
+        }
+
+        // Create a pleasant musical sound effect with longer melody
+        function playLightSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Extended melodic sequence - each lamp triggers a 4-note phrase
+                const melodyPatterns = [
+                    [523.25, 659.25, 783.99, 1046.50],  // C-E-G-C (Pattern 1)
+                    [587.33, 739.99, 880.00, 1174.66],  // D-F#-A-D (Pattern 2)
+                    [659.25, 783.99, 987.77, 1318.51],  // E-G-B-E (Pattern 3)
+                    [698.46, 880.00, 1046.50, 1396.91], // F-A-C-F (Pattern 4)
+                    [783.99, 987.77, 1174.66, 1567.98], // G-B-D-G (Pattern 5)
+                ];
+                
+                const pattern = melodyPatterns[currentLampIndex % melodyPatterns.length];
+                const timings = [0, 0.12, 0.24, 0.36];
+                const durations = [0.15, 0.15, 0.15, 0.3];
+                
+                pattern.forEach((freq, index) => {
+                    // Main melodic tone
+                    const oscillator1 = audioContext.createOscillator();
+                    const gainNode1 = audioContext.createGain();
+                    oscillator1.connect(gainNode1);
+                    gainNode1.connect(audioContext.destination);
+                    oscillator1.frequency.value = freq;
+                    oscillator1.type = 'sine';
+                    
+                    const startTime = audioContext.currentTime + timings[index];
+                    gainNode1.gain.setValueAtTime(0, startTime);
+                    gainNode1.gain.linearRampToValueAtTime(0.18, startTime + 0.02);
+                    gainNode1.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
+                    
+                    oscillator1.start(startTime);
+                    oscillator1.stop(startTime + durations[index]);
+                    
+                    // Harmonic overtone for richness
+                    const oscillator2 = audioContext.createOscillator();
+                    const gainNode2 = audioContext.createGain();
+                    oscillator2.connect(gainNode2);
+                    gainNode2.connect(audioContext.destination);
+                    oscillator2.frequency.value = freq * 1.5; // Perfect fifth
+                    oscillator2.type = 'sine';
+                    
+                    gainNode2.gain.setValueAtTime(0, startTime);
+                    gainNode2.gain.linearRampToValueAtTime(0.09, startTime + 0.02);
+                    gainNode2.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index] * 0.8);
+                    
+                    oscillator2.start(startTime);
+                    oscillator2.stop(startTime + durations[index] * 0.8);
+                });
+            } catch (e) {
+                // Silently fail if audio context is not supported
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                lightNextLamp();
+            }
+        });
+
+        // Allow clicking anywhere to light next lamp
+        document.addEventListener('click', () => {
+            lightNextLamp();
+        });
+
+        // Initialize
+        generateLamps();
+    </script>
+</body>
+</html>

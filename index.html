@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia - Configuration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0015, #1a0033, #2d0050);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .config-container {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 
+                0 0 40px rgba(138, 43, 226, 0.3),
+                0 0 80px rgba(220, 20, 60, 0.2);
+            animation: fadeIn 1s ease-in;
+            max-width: 600px;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(138, 43, 226, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .event-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff0080, #8a2be2, #dc143c, #ff0080);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .config-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+
+        input[type="number"] {
+            width: 200px;
+            padding: 1rem;
+            font-size: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            border-radius: 15px;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #8a2be2;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+
+        .start-button {
+            margin-top: 2rem;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #8a2be2, #dc143c);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(138, 43, 226, 0.6);
+        }
+
+        .start-button:active {
+            transform: translateY(-1px);
+        }
+
+        .helper-text {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .event-title {
+                font-size: 2rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .config-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="config-container">
+        <img src="assets/logo.jpg" alt="Synergia Logo" class="logo">
+        <h1 class="event-title">SYNERGIA</h1>
+        <h2 class="subtitle">Human Creations with AI using Artistic Intelligence</h2>
+        
+        <div class="config-form">
+            <div class="form-group">
+                <label for="lampCount">How many lamps would you like?</label>
+                <input type="number" id="lampCount" min="1" max="50" value="15">
+            </div>
+            <p class="helper-text">Recommended: 10-25 lamps for best visual effect</p>
+            <button class="start-button" onclick="startExperience()">Begin Lighting Ceremony ✨</button>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            const lampCount = document.getElementById('lampCount').value;
+            if (lampCount < 1 || lampCount > 50) {
+                alert('Please enter a number between 1 and 50');
+                return;
+            }
+            // Navigate to the lamps page with the lamp count
+            window.location.href = `lamps.html?count=${lampCount}`;
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('lampCount').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                startExperience();
+            }
+        });
+    </script>
+</body>
+</html>
